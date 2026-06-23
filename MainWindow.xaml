@@ -1,0 +1,54 @@
+﻿<Window x:Class="ShapeAnimator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ShapeAnimator"
+        mc:Ignorable="d"
+        Title="Shape Animator - Shooter" Height="600" Width="900">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="90"/>
+        </Grid.RowDefinitions>
+        <Canvas Name="ShapeCanvas" 
+                Grid.Column="0" Grid.Row="0"
+                Background="Black"
+                Focusable="True"
+                MouseUp="ShapeCanvas_MouseUp"
+                MouseMove="ShapeCanvas_MouseMove"
+                SizeChanged="ShapeCanvas_SizeChanged"
+                Loaded="ShapeCanvas_Loaded"
+                >
+            
+        </Canvas>
+        <StackPanel Grid.Column="0" Grid.Row="1" 
+                   VerticalAlignment="Center" HorizontalAlignment="Center"
+                   Margin="10">
+
+            <WrapPanel HorizontalAlignment="Center" Margin="0 0 0 6">
+                <TextBlock Text="Draw shape: " VerticalAlignment="Center" Margin="0 0 6 0"/>
+                <Button Width="90" Height="28" Name="CircleButton" Click="CircleButton_Click">Circle</Button>
+                <Button Width="90" Height="28" Margin="8 0" Name="RectangleButton" Click="RectangleButton_Click">Rectangle</Button>
+                <Button Width="90" Height="28" Name="TriangleButton" Click="TriangleButton_Click">Triangle</Button>
+
+                <TextBlock Text="   Fire mode: " VerticalAlignment="Center" Margin="20 0 6 0"/>
+                <Button Width="110" Height="28" Name="FireModeButton" Click="FireModeButton_Click">Rifle (1 shot)</Button>
+            </WrapPanel>
+
+            <WrapPanel HorizontalAlignment="Center">
+                <Button Width="90" Height="28" Name="StepButton" Click="StepButton_Click">Step</Button>
+                <Button Width="90" Height="28" Margin="8 0" Name="PlayButton" Click="PlayButton_Click">Play</Button>
+                <Button Width="90" Height="28" Name="StopButton" Click="StopButton_Click">Stop</Button>
+
+                <Button Width="90" Height="28" Margin="20 0 0 0" Name="RotateLeftButton" Click="RotateLeftButton_Click">⟲ Gun Left</Button>
+                <Button Width="90" Height="28" Margin="8 0" Name="RotateRightButton" Click="RotateRightButton_Click">⟳ Gun Right</Button>
+                <Button Width="90" Height="28" Name="ShootButton" Click="ShootButton_Click">Shoot</Button>
+            </WrapPanel>
+
+        </StackPanel>
+    </Grid>
+</Window>
